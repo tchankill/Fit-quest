@@ -1,21 +1,30 @@
-FIT QUEST 1.2
+FIT QUEST — VERSION 1.3
 
-MISE A JOUR
-- Remplace les fichiers du depot GitHub par ceux de cette archive.
-- Ne supprime pas le depot et ne change pas son URL.
-- Les donnees restent dans le stockage local du navigateur (meme cle de stockage que la v1.1).
-- Fais une sauvegarde JSON depuis Reglages avant la mise a jour.
+Mise à jour
+- Remplacer les fichiers existants à la racine du dépôt GitHub par ceux de cette archive.
+- Ne pas supprimer les données du navigateur ni réinitialiser Fit Quest.
+- Les données restent dans localStorage avec la même clé fitquest_v1.
+- Faire une sauvegarde JSON avant toute mise à jour importante.
 
-RAPPELS IPHONE
-- Dans une seance, indique une date, une heure et le delai de rappel souhaite.
-- Dans Reglages, touche « Preparer les seances et rappels (.ics) ». Sur iPhone, la feuille de partage iOS s’ouvre : choisis « Enregistrer dans Fichiers ».
-- Ouvre ensuite le fichier .ics depuis l’app Fichiers et suis la proposition d’ajout à Calendrier. Selon la version d’iOS, l’écran d’import peut varier. Vérifie qu’une alerte est bien présente sur une séance test.
-- Le fichier inclut une alerte VALARM pour chaque seance dont le rappel est different de « Pas de rappel ».
-- Seules les seances futures non terminees avec une heure definie sont exportees.
-- Calendrier Apple doit accepter/conserver les alertes lors de l'import. Fais un essai sur une seance avant de compter dessus. Le parcours d'import varie selon iOS.
-- L'export est une copie : si tu modifies une seance dans Fit Quest, re-exporte le calendrier et evite de conserver les anciens evenements en double.
+Nouveautés V1.3 — Gamification
+- Jauge d'énergie calculée sur les 14 derniers jours.
+- Les séances intenses consomment davantage d'énergie ; mobilité et marche en consomment peu.
+- Les jours sans entraînement permettent de récupérer.
+- La course distingue endurance facile, modérée/tempo et intense/fractionné.
+- Les XP gagnés sont modulés par l'énergie disponible : une récupération insuffisante réduit le gain.
+- Système de régularité : après quatre semaines de référence, une baisse durable de fréquence entraîne une petite pénalité d'XP ; une longue période sans séance entraîne aussi une pénalité progressive, plafonnée.
+- À partir du niveau 2, choix entre deux évolutions cosmétiques du personnage à chaque niveau.
+- Les choix de personnage et les paramètres de gamification sont inclus dans les sauvegardes JSON.
 
-LIMITES
-- Ce mecanisme n'est pas une notification native envoyee par Fit Quest. C'est Calendrier Apple qui gere les alertes apres import.
-- Aucune synchronisation cloud. Export JSON regulier recommande.
-- Application personnelle, non auditee pour un usage critique.
+Principes de calcul (première version, ajustable après quelques semaines de test)
+- Énergie initiale de calcul : 75/100, avec récupération quotidienne et bonus les jours sans séance.
+- Charge indicative : Hyrox et course intense élevées ; CrossFit intermédiaire-haute ; renforcement/course modérée intermédiaire ; mobilité et marche faibles.
+- XP : multiplicateur de 100 %, 90 %, 75 %, 55 % ou 35 % selon la jauge d'énergie.
+- Régularité : comparaison aux quatre semaines précédentes ; pénalité modérée si la fréquence descend sous 70 % de la moyenne. Après 14 jours sans séance, pénalité supplémentaire progressive, limitée à 25 XP.
+- Les évolutions de personnage sont uniquement visuelles et n'ajoutent pas de bonus caché.
+
+Compatibilité
+- Compatible avec les données V1.0, V1.1, V1.2 et V1.2.1.
+- Conservation de la clé de stockage locale fitquest_v1.
+- Export/import JSON conservé et étendu pour les nouvelles données.
+- Les rappels calendrier restent basés sur l'export .ics ; cette version ne résout pas encore l'import iOS.
